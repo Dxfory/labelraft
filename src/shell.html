@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Labelraft · Recover SVG labels</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e34;--accent:#00685a;--dim:#50666a;--line:#d5dfdc;--paper:#f7f8f4;--warning:#94472d}
+html{color:var(--ink);background:var(--paper);font-family:"Segoe UI",Arial,"Microsoft YaHei",sans-serif;text-rendering:optimizeLegibility}
+body,h1,h2,p,figure{margin:0}button{font:inherit;color:inherit;border:1px solid transparent;background:none;cursor:pointer;border-radius:8px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px}
+button:hover:not(:disabled){background:#e5ede9}button:focus-visible,summary:focus-visible{outline:3px solid #b98825;outline-offset:3px}
+button:disabled{opacity:.46;cursor:default}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 0;gap:10px}
+.wrap{max-width:1312px;margin:auto;padding:0 clamp(16px,4vw,64px)}
+.brand,.tools,.actions,.stats,.filebar,.line,.desc{display:flex;align-items:center;gap:12px}
+.brand{font:600 25px Georgia,serif;letter-spacing:-1.1px}
+.mark{display:block;color:var(--accent)}
+.tag,.hint,.mono{font:12px/1.45 ui-monospace,Consolas,monospace}
+.tag{color:var(--accent);padding:4px 9px;border-radius:6px;background:#e2f2eb}
+.tools,.actions{gap:7px}.tools button{font-size:13px;padding:7px 10px}
+#language{border-color:var(--line)}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:28px 0 23px}
+h1{font:normal clamp(35px,3.55vw,52px)/1.1 Georgia,"Songti SC",serif;letter-spacing:-1.8px}
+:lang(zh) h1{font:600 clamp(29px,3vw,46px)/1.25 "Microsoft YaHei",sans-serif;letter-spacing:-1px}
+.hero p{color:var(--dim);margin-top:9px;max-width:700px;font-size:15px;line-height:1.5}
+.actions{flex-shrink:0;align-self:center}.outline{border-color:#b8cac5;background:white}.primary{background:var(--accent);color:white;min-height:43px}.primary:hover:not(:disabled){background:#004e44}
+.filebar{padding:12px 15px;justify-content:space-between;background:#eaf0ec;border-radius:11px 11px 0 0;gap:12px;border:1px solid #d4dfdb;border-bottom:0}
+.file{display:flex;align-items:center;gap:8px;min-width:0}.file strong{font:600 13px/1.4 ui-monospace,Consolas,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:270px}
+.file button,.link{padding:4px 7px;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.stats{font-size:14px;color:var(--accent);font-weight:600;white-space:nowrap}
+#zone{position:relative;border-radius:12px}#zone.hover{outline:3px dashed var(--accent);outline-offset:5px}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--line);background:white;border-radius:0 0 11px 11px}
+figure{min-width:0}figure+figure{border-left:1px solid var(--line)}figcaption{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;gap:10px;border-bottom:1px solid #eef2ee;font-size:14px;font-weight:600}
+.dot{width:8px;height:8px;background:currentColor;display:inline-block;border-radius:50%;margin-right:8px}
+.before{color:var(--warning)}.after{color:var(--accent)}
+.zoom{padding:4px;color:var(--dim);font-size:14px}
+.stage{height:clamp(360px,48vh,548px);display:flex;align-items:center;justify-content:center;padding:14px;background-image:radial-gradient(#dfe6e3 .7px,transparent .8px);background-size:18px 18px}
+.stage img{width:100%;height:100%;display:block;object-fit:contain;cursor:zoom-in}
+.desc{justify-content:space-between;padding:13px 0 16px;gap:16px}.desc p{line-height:1.6;font-size:13px;color:var(--dim);max-width:860px}
+footer{color:var(--dim);border-top:1px solid var(--line);padding:17px 0 26px;font-size:13px;line-height:1.6}
+details{padding:0 0 10px}summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{padding:8px 0 0}.credit{font-size:12px}
+#notice{font-size:14px;line-height:1.65;border-left:3px solid #bd5d30;padding:12px 16px;background:#fff1e6;color:#773b25;margin-bottom:16px}#drop{display:block;margin-top:6px;font-size:12px;color:var(--dim)}
+dialog{padding:10px 15px;background:white;width:min(94vw,1024px);border:0;border-radius:10px;color:var(--ink)}
+dialog::backdrop{background:#122829a6}dialog img{width:100%;height:74vh;object-fit:contain}dialog .line{justify-content:space-between}
+#mobileTabs{display:none}.hide,[hidden]{display:none!important}
+@media(max-width:930px){.hero{align-items:flex-start;flex-direction:column;gap:16px;padding:20px 0}.actions{align-self:auto}.filebar{flex-wrap:wrap}.stage{height:370px}}
+@media(max-width:670px){
+header{padding:12px 0}.brand{font-size:22px;gap:7px}.tools .tag{display:none}
+h1{font-size:34px}.hero{gap:12px}.hero p{font-size:14px}.actions{display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
+.actions button{padding:10px 6px;font-size:13px}
+#mobileTabs{display:flex;gap:6px;background:#f0f4f1;padding:6px;border:1px solid var(--line);border-bottom:0}
+#mobileTabs button{flex:1;font-size:13px;padding:8px 2px}
+#mobileTabs button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #142d4115}
+.compare{display:block}.compare[data-active="left"] #right,.compare[data-active="right"] #left{display:none}
+figure+figure{border-left:0}.stage{height:clamp(285px,85vw,430px);padding:10px}
+.filebar{gap:5px;padding:10px 12px}.file{width:100%;justify-content:space-between}.file strong{max-width:58vw}.stats{font-size:13px}
+figcaption{font-size:13px;padding:8px 12px}.desc{align-items:flex-start;gap:8px;flex-direction:column}.desc button{padding-left:0}.mono{font-size:11px}
+#drop{display:none}
+}
+#proofBar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 13px;background:white;border:1px solid var(--line);border-bottom:0}
+.modes{display:flex;gap:3px;background:#edf3ef;border-radius:8px;padding:3px}
+.modes button{padding:6px 12px;font-size:13px;color:var(--dim);border-radius:6px}
+.modes button[aria-pressed="true"]{background:var(--accent);color:white}
+#sampleInfo{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--dim)}
+.command{display:flex;gap:10px;max-width:600px;padding:8px 0}
+.command input{background:white;color:var(--ink);border-radius:6px;border:1px solid var(--line);font:13px/1.6 ui-monospace,Consolas,monospace;padding:7px 10px;min-width:0;flex:1}
+.command button{font-size:13px;padding:6px 9px}
+@media(max-width:740px){#proofBar{flex-wrap:wrap;gap:6px;padding:7px 10px}.modes button{font-size:12px;padding:6px 7px}.modes{max-width:100%;flex-wrap:wrap}#sampleInfo{font-size:11px}.stats{white-space:normal}.filebar .file{min-width:0}}
+</style></head>
+<body>
+<main class="wrap">
+<header><div class="brand"><svg class="mark" width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="9" fill="#00685a"/><path d="M6 25h24M8 29h20M12 21l6-14 6 14M14 17h8" fill="none" stroke="#fbfff8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>Labelraft</div>
+<div class="tools"><span class="tag" data-i="local"></span><button id="language" type="button">中文</button></div></header>
+<div class="hero"><div><h1 data-i="title"></h1><p data-i="intro"></p><span id="drop" data-i="drag"></span></div>
+<div class="actions">
+<input type="file" id="picker" accept=".svg,image/svg+xml" hidden>
+<button class="outline" id="choose"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V2M4 6l4-4 4 4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i="choose"></span></button>
+<button class="primary" id="save" disabled><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9M4 6l4 4 4-4M2 11v3h12v-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i="save"></span></button></div></div>
+<div id="notice" role="alert" hidden></div>
+<section id="zone" aria-label="SVG"><div class="filebar"><div class="file"><strong id="fileName"></strong><button id="sample" data-i="sample"></button></div><div class="stats" aria-live="polite" id="summary"></div></div>
+<div id="proofBar" hidden><div class="modes"><button id="proofView" data-i="proofView" aria-pressed="true"></button><button id="mupdfView" data-i="mupdfView" aria-pressed="false"></button><button id="previewView" data-i="previewView" aria-pressed="false"></button></div><span id="sampleInfo" data-i="sampleInfo"></span></div>
+<div id="mobileTabs"><button data-tab="left" data-i="shortBefore" aria-pressed="false"></button><button data-tab="right" data-i="shortAfter" aria-pressed="true"></button></div>
+<div class="compare" data-active="right">
+<figure id="left"><figcaption><span class="before"><span class="dot"></span><span data-i="before"></span></span><button class="zoom" data-zoom="first"><span data-i="zoom"></span> ↗</button></figcaption><div class="stage"><img id="first" alt=""></div></figure>
+<figure id="right"><figcaption><span class="after"><span class="dot"></span><span data-i="after"></span></span><button class="zoom" data-zoom="second"><span data-i="zoom"></span> ↗</button></figcaption><div class="stage"><img id="second" alt=""></div></figure>
+</div></section>
+<div class="desc"><p id="scope" data-i="scope"></p><button id="report" class="link" data-i="report" disabled></button></div>
+<footer><details><summary data-i="limits"></summary><p data-i="details"></p></details>
+<details id="cli"><summary data-i="cli"></summary><p id="cliHelp" data-i="cliHelp"></p><div class="command"><input id="cmd" aria-describedby="cliHelp" aria-label="CLI" value="python -I -S -B audit.py --check diagram.svg" readonly><button id="selectCmd" class="outline" data-i="selectCmd"></button></div><p id="kbd" data-i="kbd"></p></details>
+<p class="credit" data-i="credit"></p></footer>
+</main>
+<dialog id="zoom"><div class="line"><strong id="zoomTitle"></strong><button id="close" data-i="close"></button></div><img alt="" id="zoomed"></dialog>
+<script>
+/*__CORE__*/
+const labPDF=[/*__RLBEFORE__*/,/*__RLAFTER__*/];
+const actualPDF=[/*__REALBEFORE__*/,/*__REALAFTER__*/];
+const sampleSVG=/*__SAMPLE__*/;
+const hasPDF=labPDF.every(Boolean) && actualPDF.every(Boolean);
+/*__APP__*/
+</script></body></html>

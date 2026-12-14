@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "svg": "ae944d7943ddade128b072e4a591b32e1365201f7b57f8a86a6327fa33b7e465",
+    "core": "ff9b2549a9859f93b5d1d28696d3ad7c608ae4b21b1bcbde189780b3bc5ac8f6"
+  },
+  "native": "815d57cd4de8af2123f7ccf89a0e612ba3a3a7e17ddc78074e88900890f0421a",
+  "png": {
+    "mupdf-before.png": "ba62a863ade307604c5d9ad78fc2cc2797abf070e8336410755294eeae129ba5",
+    "reportlab-before.png": "2bc111e0fcecd9d04905670efe9c86b6361026a2e0dac2cd17f88010967e99a4",
+    "mupdf-after.png": "f9a00f3c196b2cc7f468fe76d1323a4e5218092e5b1b0a6ede17cb53e1c69541",
+    "reportlab-after.png": "4d88a472ab29efc2e89825989d43c50aa27a4e043a43feb982762157d430ff36"
+  }
+}
